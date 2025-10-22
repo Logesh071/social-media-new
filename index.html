@@ -1,231 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Social Profile — Demo</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Profile — Demo</title>
 
-    <!-- Bootstrap 5 -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Standard favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="assest/favicon.jpg" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assest/favicon.jpg" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600&family=Lobster&display=swap" rel="stylesheet">
 
-    <!-- For Apple devices -->
-    <link rel="apple-touch-icon" sizes="180x180" href="assest/favicon.jpg" />
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-    <!-- For Safari pinned tab -->
-    <link
-      rel="mask-icon"
-      href="assets/images/safari-pinned-tab.svg"
-      color="#5bbad5"
-    />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assest/favicon.jpg">
+  <link rel="icon" type="image/png" sizes="16x16" href="assest/favicon.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assest/favicon.jpg">
+</head>
+<body class="bg-gray-900 text-white font-inter">
 
-    <!-- Google Fonts -->
-    <!-- Google Fonts -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600&family=Lobster&display=swap"
-      rel="stylesheet"
-    />
+  <div class="container mx-auto px-4 py-8">
 
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body>
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-xl-8 col-lg-10">
-          <!-- profile header -->
-          <div
-            class="profile-card mb-4 d-flex flex-column flex-md-row align-items-center gap-3"
-          >
-            <div class="d-flex align-items-center gap-3 w-100">
-              <img
-                class="avatar"
-                id="avatar"
-                src="assest/logesh.jpg"
-                alt="avatar"
-              />
-              <div class="flex-grow-1">
-                <div class="d-flex align-items-start justify-content-between">
-                  <div>
-                    <div class="name" id="name">Logesh B</div>
-                    <div class="handle">Front-End Developer @Coimbatore</div>
-                  </div>
-                  <div class="text-end d-flex flex-column align-items-end">
-                    <button
-                      class="btn btn-sm btn-outline-light follow-btn"
-                      id="follow"
-                    >
-                      Follow
-                    </button>
-                    <small class="text-muted mt-1">Joined May 2024</small>
-                  </div>
-                </div>
-                <p class="bio mt-2 mb-0">
-                  Front-end Developer at Ksquare Softtech, passionate about
-                  crafting responsive interfaces, seamless user experiences, and
-                  bringing modern web designs to life with clean, efficient
-                  code.
-                </p>
-
-                <div class="mt-3 d-flex gap-3">
-                  <span class="tag">HTML</span>
-                  <span class="tag">JS</span>
-                  <span class="tag">REACT</span>
-                  <span class="tag">NODE</span>
-                  <span class="tag">GSAP</span>
-                </div>
-              </div>
-            </div>
+    <!-- Profile Header -->
+    <div class="bg-gray-800 rounded-xl p-6 flex flex-col md:flex-row items-center gap-6">
+      <img src="assest/logesh.jpg" alt="avatar" class="w-24 h-24 rounded-full object-cover">
+      <div class="flex-1 w-full">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h1 class="text-2xl font-bold" id="name">Logesh B</h1>
+            <p class="text-gray-300">Front-End Developer @Coimbatore</p>
           </div>
-
-          <!-- stats & actions -->
-          <div class="row mb-4 gx-3 gy-3">
-            <div class="col-md-8">
-              <div class="profile-card p-3 h-100">
-                <div class="d-flex justify-content-between align-items-center">
-                  <div>
-                    <h6 class="mb-1">About</h6>
-                    <p class="mb-0 bio">
-                      I build fast, accessible web apps with clean, maintainable
-                      code. Completed projects include
-                      <a href="https://gkvidyalayam.org/" target="_blank"
-                        >GK Vidyalayam</a
-                      >
-                      and
-                      <a href="https://www.krkearthmovers.com/" target="_blank"
-                        >KRK Earthmovers</a
-                      >.
-                    </p>
-                  </div>
-                  <div class="d-flex gap-3">
-                    <div class="stat">
-                      <div class="num" data-target="1240">0</div>
-                      <div class="label">Followers</div>
-                    </div>
-                    <div class="stat">
-                      <div class="num" data-target="320">0</div>
-                      <div class="label">Following</div>
-                    </div>
-                    <div class="stat">
-                      <div class="num" data-target="89">0</div>
-                      <div class="label">Posts</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="profile-card p-3 h-100 text-center">
-                <h6 class="mb-2 text-white">Highlights</h6>
-                <div class="d-flex justify-content-center gap-2 flex-wrap">
-                  <div class="p-2" style="min-width: 120px">
-                    <div class="fw-bold">Top Post</div>
-                    <small class="text-white">12.4k views</small>
-                  </div>
-                  <div class="p-2" style="min-width: 120px">
-                    <div class="fw-bold">Projects</div>
-                    <small class="text-white">8 completed</small>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="flex flex-col items-start md:items-end">
+            <button class="px-4 py-1 border border-white rounded hover:bg-white hover:text-gray-900 transition">Follow</button>
+            <small class="text-gray-400 mt-1">Joined May 2024</small>
           </div>
+        </div>
+        <p class="mt-4 text-gray-300">
+          Front-end Developer at Ksquare Softtech, passionate about crafting responsive interfaces, seamless user experiences, and bringing modern web designs to life.
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">HTML</span>
+          <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">JS</span>
+          <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">REACT</span>
+          <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">NODE</span>
+          <span class="bg-gray-700 px-3 py-1 rounded-full text-sm">GSAP</span>
+        </div>
+      </div>
+    </div>
 
-          <!-- posts -->
-          <div class="posts row g-3">
-            <!-- sample post card -->
-            <div class="col-sm-6 col-lg-4">
-              <div class="card p-2 h-100">
-                <img
-                  src="assest/gk.png"
-                  class="card-img-top rounded"
-                  alt="post image"
-                />
+    <!-- Stats & Highlights -->
+    <div class="grid md:grid-cols-3 gap-4 mt-6">
+      <div class="bg-gray-800 p-4 rounded-xl">
+        <h2 class="text-lg font-semibold mb-2">About</h2>
+        <p class="text-gray-300 text-sm">
+          I build fast, accessible web apps with clean, maintainable code. Completed projects include
+          <a href="https://gkvidyalayam.org/" target="_blank" class="text-blue-400 underline">GK Vidyalayam</a>
+          and
+          <a href="https://www.krkearthmovers.com/" target="_blank" class="text-blue-400 underline">KRK Earthmovers</a>.
+        </p>
+        <div class="flex justify-between mt-4 text-center">
+          <div>
+            <div class="text-2xl font-bold" data-target="1240">0</div>
+            <div class="text-gray-400 text-sm">Followers</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold" data-target="320">0</div>
+            <div class="text-gray-400 text-sm">Following</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold" data-target="89">0</div>
+            <div class="text-gray-400 text-sm">Posts</div>
+          </div>
+        </div>
+      </div>
 
-                <div class="card-body p-3">
-                  <h6 class="card-title mb-1 text-white">
-                    GK Vidyalayam — Shaping Bright Futures
-                  </h6>
-                  <p class="card-text text-white small mb-2">
-                    Empowering students with quality education, discipline, and
-                    values for a successful tomorrow.
-                  </p>
-                  <div
-                    class="d-flex justify-content-between align-items-center"
-                  >
-                    <small class="text-white">2h</small>
-                    <div>
-                      <button class="btn btn-sm btn-outline-light">Like</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4">
-              <div class="card p-2 h-100">
-                <img
-                  src="assest/krk.png"
-                  class="card-img-top rounded"
-                  alt="KRK Earth Movers Project"
-                />
-                <div class="card-body p-3">
-                  <h6 class="card-title mb-1 text-white">KRK Earth Movers</h6>
-                  <p class="card-text text-white small mb-2">
-                    Responsive website with clean UI/UX and optimized
-                    performance for KRK Earth Movers.
-                  </p>
-                  <div
-                    class="d-flex justify-content-between align-items-center"
-                  >
-                    <small class="text-white">2d</small>
-                    <div>
-                      <button class="btn btn-sm btn-outline-light">View</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4">
-              <div class="card p-2 h-100">
-                <img
-                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=jkl"
-                  class="card-img-top rounded"
-                  alt="post image"
-                />
-                <div class="card-body p-3">
-                  <h6 class="card-title mb-1 text-white">
-                    Scaling Node Services
-                  </h6>
-                  <p class="card-text text-white small mb-2">
-                    Design patterns for maintainability.
-                  </p>
-                  <div
-                    class="d-flex justify-content-between align-items-center"
-                  >
-                    <small class="text-white">3d</small>
-                    <div>
-                      <button class="btn btn-sm btn-outline-light">Like</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div class="bg-gray-800 p-4 rounded-xl md:col-span-2">
+        <h2 class="text-lg font-semibold mb-2">Highlights</h2>
+        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+          <div class="bg-gray-700 p-3 rounded text-center flex-1 min-w-[120px]">
+            <div class="font-bold">Top Post</div>
+            <small class="text-gray-300">12.4k views</small>
+          </div>
+          <div class="bg-gray-700 p-3 rounded text-center flex-1 min-w-[120px]">
+            <div class="font-bold">Projects</div>
+            <small class="text-gray-300">8 completed</small>
           </div>
         </div>
       </div>
     </div>
-    <script src="main.js"></script>
-  </body>
+
+    <!-- Posts -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+      <!-- GK Vidyalayam -->
+      <div class="bg-gray-800 rounded-xl overflow-hidden">
+        <img src="assest/gk.png" alt="GK Vidyalayam" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-lg">GK Vidyalayam — Shaping Bright Futures</h3>
+          <p class="text-gray-300 text-sm mt-1">Empowering students with quality education, discipline, and values for a successful tomorrow.</p>
+          <div class="flex justify-between items-center mt-3">
+            <small class="text-gray-400">2h</small>
+            <button class="px-3 py-1 border border-white rounded hover:bg-white hover:text-gray-900 transition text-sm">Like</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KRK Earth Movers -->
+      <div class="bg-gray-800 rounded-xl overflow-hidden">
+        <img src="assest/krk.png" alt="KRK Earth Movers" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-lg">KRK Earth Movers</h3>
+          <p class="text-gray-300 text-sm mt-1">Responsive website with clean UI/UX and optimized performance for KRK Earth Movers.</p>
+          <div class="flex justify-between items-center mt-3">
+            <small class="text-gray-400">2d</small>
+            <button class="px-3 py-1 border border-white rounded hover:bg-white hover:text-gray-900 transition text-sm">View</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Node Services -->
+      <div class="bg-gray-800 rounded-xl overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=jkl" alt="Scaling Node Services" class="w-full h-48 object-cover">
+        <div class="p-4">
+          <h3 class="font-semibold text-lg">Scaling Node Services</h3>
+          <p class="text-gray-300 text-sm mt-1">Design patterns for maintainability.</p>
+          <div class="flex justify-between items-center mt-3">
+            <small class="text-gray-400">3d</small>
+            <button class="px-3 py-1 border border-white rounded hover:bg-white hover:text-gray-900 transition text-sm">Like</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
 </html>
